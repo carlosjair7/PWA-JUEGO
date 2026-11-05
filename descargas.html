@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Descargas | CharlyBros</title>
+    <meta name="description" content="Descarga el juego para computadora o Android e instala esta web como app.">
+    <meta name="theme-color" content="#12204A">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" href="/images/icon-192x192.png">
+    <link rel="apple-touch-icon" href="/images/icon-192x192.png">
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/app.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="logo" href="/index.html">
+                <img src="/images/icon-192x192.png" alt="">
+                CharlyBros
+            </a>
+            <nav aria-label="Principal">
+                <ul class="nav">
+                    <li><a href="/index.html">Inicio</a></li>
+                    <li><a href="/juego.html">El juego</a></li>
+                    <li><a href="/noticias.html">Noticias</a></li>
+                    <li><a href="/descargas.html" aria-current="page">Descargas</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <h1>Descargas</h1>
+
+        <section>
+            <div class="paneles">
+                <div class="panel">
+                    <h3>Computadora</h3>
+                    <p>Versión de escritorio hecha con Unity.</p>
+                    <!-- TODO: cambiar # por el enlace de descarga -->
+                    <a class="btn" href="#">Descargar para PC</a>
+                </div>
+                <div class="panel">
+                    <h3>Android</h3>
+                    <p>App móvil hecha con Kotlin.</p>
+                    <!-- TODO: cambiar # por el enlace del APK -->
+                    <a class="btn" href="#">Descargar para Android</a>
+                </div>
+                <div class="panel">
+                    <h3>Esta web</h3>
+                    <p>Instálala en tu dispositivo y ábrela como una app.</p>
+                    <button class="btn" type="button" data-instalar hidden>Instalar app</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>Proyecto universitario - Universidad Tecnológica de Morelia</p>
+    </footer>
+</body>
+</html>

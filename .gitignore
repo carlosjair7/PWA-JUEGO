@@ -1,0 +1,16 @@
+# Credenciales
+.env
+.env.*
+*.env
+serviceAccount*.json
+*-firebase-adminsdk-*.json
+js/firebase-config.js
+
+# Firebase local
+.firebase/
+firebase-debug.log
+
+# Dependencias y sistema
+node_modules/
+.DS_Store
+Thumbs.db
