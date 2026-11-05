@@ -1,23 +1,19 @@
 // sw.js - Service Worker con Precaché e Intercepción Fetch
 
-const CACHE_NAME = 'juego-shell-v1';
+const CACHE_NAME = 'juego-shell-v2';
 const STATIC_ASSETS = [
-    '/',
-    '/index.html',
-    '/juego.html',
-    '/noticias.html',
-    '/comunidad.html',
-    '/descargas.html',
-    '/offline.html',
-    '/css/style.css',
-    '/js/app.js',
-    '/js/firebase-config.js',
-    '/js/noticias.js',
-    '/js/comunidad.js',
-    '/manifest.json',
-    '/images/icon-192x192.png',
-    '/images/icon-512x512.png',
-    '/images/captura-juego.jpg'
+    './',
+    'index.html',
+    'juego.html',
+    'noticias.html',
+    'descargas.html',
+    'offline.html',
+    'css/style.css',
+    'js/app.js',
+    'manifest.json',
+    'images/icon-192x192.png',
+    'images/icon-512x512.png',
+    'images/captura-juego.jpg'
 ];
 
 // FASE DE INSTALACIÓN (Precaché del App Shell)
@@ -62,7 +58,7 @@ self.addEventListener('fetch', event => {
                 console.error('SW: Sin red y sin caché:', error);
                 // Si es una página, mostramos la pantalla offline
                 if (event.request.mode === 'navigate') {
-                    return caches.match('/offline.html');
+                    return caches.match('offline.html');
                 }
             })
     );

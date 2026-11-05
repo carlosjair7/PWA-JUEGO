@@ -3,7 +3,7 @@
 // 1. Registrar el Service Worker
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js')
+        navigator.serviceWorker.register('sw.js')
             .then(registro => console.log('SW registrado. Alcance:', registro.scope))
             .catch(error => console.error('Error al registrar el SW:', error));
     });
