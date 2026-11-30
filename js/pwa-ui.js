@@ -3,7 +3,7 @@
 (function () {
   'use strict';
 
-  var RUTA_LOGO = 'img/logo.svg';      // cambia aquí el logo cuando tengas el nuevo
+  var RUTA_LOGO = 'images/logo.svg';      // cambia aquí el logo cuando tengas el nuevo
   var DURACION_MIN = 1800;             // ms mínimos que se ve el splash
   var DURACION_AVISO = 4000;           // ms que se ve el aviso sin conexión
   var KEY = 'cb-splash-visto';
@@ -20,7 +20,7 @@
     splash.innerHTML =
       '<span class="cb-nube cb-nube--1"></span>' +
       '<span class="cb-nube cb-nube--2"></span>' +
-      '<img class="cb-splash__logo" src="/images/logo.svg" alt="Logo CharlyBros">' +
+      '<img class="cb-splash__logo" src="' + RUTA_LOGO + '" alt="Logo CharlyBros">' +
       '<h1 class="cb-splash__titulo">CharlyBros</h1>' +
       '<p class="cb-splash__sub">UNA AVENTURA EN LA ISLA</p>' +
       '<div class="cb-splash__barra"><span></span></div>' +
