@@ -1,0 +1,149 @@
+/* ===== CharlyBros · Ranking ===== */
+body.pagina-ranking [hidden] { display: none !important; }
+
+body.pagina-ranking {
+  --oro: #f5b82e;
+  --plata: #c9d1de;
+  --bronce: #d98a4e;
+  --pixel: var(--cb-pixel, 'Press Start 2P', monospace);
+}
+
+body.pagina-ranking .ranking {
+  width: min(860px, 100%);
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 40px 16px 56px;
+}
+
+/* Encabezado */
+body.pagina-ranking .ranking-encabezado {
+  text-align: center;
+  margin-bottom: 28px;
+}
+body.pagina-ranking .ranking-encabezado h1 {
+  margin: 0 0 10px;
+  font-family: var(--pixel);
+  font-size: clamp(22px, 5vw, 36px);
+  color: var(--oro);
+  text-shadow: 3px 3px 0 rgba(0, 0, 0, .45);
+}
+body.pagina-ranking .ranking-encabezado p {
+  margin: 0;
+  font-size: 15px;
+  color: #9fb0d0;
+}
+
+/* Estado (cargando / error) */
+body.pagina-ranking #ranking-estado {
+  text-align: center;
+  color: #9fb0d0;
+  font-size: 14px;
+  margin: 0 0 16px;
+}
+
+/* Tarjeta de la tabla */
+body.pagina-ranking .ranking-tabla-contenedor {
+  overflow-x: auto;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02));
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .35);
+}
+body.pagina-ranking .ranking-tabla {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+  color: #e8edf8;
+}
+
+/* Cabecera */
+body.pagina-ranking .ranking-tabla thead th {
+  padding: 14px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--oro);
+  background: rgba(255, 255, 255, .06);
+  border-bottom: 2px solid rgba(245, 184, 46, .5);
+  text-align: right;
+}
+body.pagina-ranking .ranking-tabla thead th:first-child { text-align: center; width: 72px; }
+body.pagina-ranking .ranking-tabla thead th:nth-child(2) { text-align: left; }
+
+/* Filas */
+body.pagina-ranking .ranking-tabla td {
+  padding: 13px 12px;
+  font-size: 15px;
+  text-align: right;
+  border-bottom: 1px solid rgba(255, 255, 255, .07);
+  font-variant-numeric: tabular-nums;
+}
+body.pagina-ranking .ranking-tabla td:first-child {
+  text-align: center;
+  font-weight: 700;
+  color: #9fb0d0;
+}
+body.pagina-ranking .ranking-tabla td:nth-child(2) {
+  text-align: left;
+  font-weight: 600;
+  color: #fff;
+}
+body.pagina-ranking .ranking-tabla td:nth-child(3) {
+  font-weight: 700;
+  color: var(--oro);
+}
+body.pagina-ranking .ranking-tabla tbody tr { transition: background .15s; }
+body.pagina-ranking .ranking-tabla tbody tr:hover { background: rgba(255, 255, 255, .06); }
+body.pagina-ranking .ranking-tabla tbody tr:last-child td { border-bottom: 0; }
+
+/* ===== TOP 3 ===== */
+body.pagina-ranking .ranking-tabla tbody tr:nth-child(-n+3) td {
+  padding-top: 18px;
+  padding-bottom: 18px;
+  font-size: 17px;
+  font-weight: 700;
+}
+body.pagina-ranking .ranking-tabla tbody tr:nth-child(-n+3) td:first-child {
+  font-family: var(--pixel);
+  font-size: 15px;
+}
+body.pagina-ranking .ranking-tabla tbody tr:nth-child(-n+3) td:first-child::before {
+  display: block;
+  font-size: 22px;
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+/* 1.º oro */
+body.pagina-ranking .ranking-tabla tbody tr:nth-child(1) {
+  background: linear-gradient(90deg, rgba(245, 184, 46, .28), rgba(245, 184, 46, .04));
+  box-shadow: inset 5px 0 0 var(--oro);
+}
+body.pagina-ranking .ranking-tabla tbody tr:nth-child(1) td:first-child { color: var(--oro); }
+body.pagina-ranking .ranking-tabla tbody tr:nth-child(1) td:first-child::before { content: "🥇"; }
+body.pagina-ranking .ranking-tabla tbody tr:nth-child(1) td:nth-child(2) { color: #ffe08a; }
+
+/* 2.º plata */
+body.pagina-ranking .ranking-tabla tbody tr:nth-child(2) {
+  background: linear-gradient(90deg, rgba(201, 209, 222, .22), rgba(201, 209, 222, .03));
+  box-shadow: inset 5px 0 0 var(--plata);
+}
+body.pagina-ranking .ranking-tabla tbody tr:nth-child(2) td:first-child { color: var(--plata); }
+body.pagina-ranking .ranking-tabla tbody tr:nth-child(2) td:first-child::before { content: "🥈"; }
+
+/* 3.º bronce */
+body.pagina-ranking .ranking-tabla tbody tr:nth-child(3) {
+  background: linear-gradient(90deg, rgba(217, 138, 78, .24), rgba(217, 138, 78, .03));
+  box-shadow: inset 5px 0 0 var(--bronce);
+}
+body.pagina-ranking .ranking-tabla tbody tr:nth-child(3) td:first-child { color: var(--bronce); }
+body.pagina-ranking .ranking-tabla tbody tr:nth-child(3) td:first-child::before { content: "🥉"; }
+
+/* Móvil */
+@media (max-width: 600px) {
+  body.pagina-ranking .ranking { padding: 28px 12px 44px; }
+  body.pagina-ranking .ranking-tabla td { padding: 11px 8px; font-size: 14px; }
+  body.pagina-ranking .ranking-tabla thead th { padding: 12px 8px; font-size: 10px; }
+  body.pagina-ranking .ranking-tabla tbody tr:nth-child(-n+3) td { font-size: 15px; }
+}

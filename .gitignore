@@ -4,7 +4,7 @@
 *.env
 serviceAccount*.json
 *-firebase-adminsdk-*.json
-js/firebase-config.js
+
 
 # Firebase local
 .firebase/

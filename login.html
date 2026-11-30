@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CharlyBros | Iniciar sesión</title>
+    <meta name="theme-color" content="#0e2a5c">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="images/icon-192x192.png">
+    <link rel="apple-touch-icon" href="images/icon-192x192.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pwa-ui.css">
+    <link rel="stylesheet" href="css/login.css">
+    <script src="js/pwa-ui.js"></script>
+    <script type="module" src="./js/app.js"></script>
+    <script type="module" src="./js/login.js"></script>
+</head>
+<body class="pagina-login">
+    <main>
+        <section class="cuenta">
+
+            <a class="cuenta-logo" href="index.html">
+                <img src="images/logo.svg" alt="">
+                <span>CharlyBros</span>
+            </a>
+
+            <!-- INICIAR SESIÓN -->
+            <div id="vista-login">
+                <h1>Iniciar sesión</h1>
+                <p>Usa la misma cuenta con la que juegas.</p>
+
+                <form id="form-login" class="form-cuenta">
+                    <label>Correo
+                        <input type="email" id="login-email" required autocomplete="email">
+                    </label>
+                    <label>Contraseña
+                        <input type="password" id="login-password" required autocomplete="current-password">
+                    </label>
+                    <p id="login-error" class="cuenta-error" hidden></p>
+                    <button type="submit" class="btn-cuenta">Entrar</button>
+                </form>
+
+                <p class="cuenta-cambio">
+                    ¿No tienes cuenta?
+                    <button type="button" class="enlace-boton" id="ir-registro">Regístrate</button>
+                </p>
+            </div>
+
+            <!-- REGISTRO -->
+            <div id="vista-registro" hidden>
+                <h1>Crear cuenta</h1>
+                <p>La cuenta sirve también para el juego y la app móvil.</p>
+
+                <form id="form-registro" class="form-cuenta">
+                    <label>Nombre de jugador
+                        <input type="text" id="reg-username" required maxlength="20" autocomplete="nickname">
+                    </label>
+                    <label>Correo
+                        <input type="email" id="reg-email" required autocomplete="email">
+                    </label>
+                    <label>Contraseña (mínimo 6 caracteres)
+                        <input type="password" id="reg-password" required minlength="6" autocomplete="new-password">
+                    </label>
+                    <label>Repite la contraseña
+                        <input type="password" id="reg-password2" required minlength="6" autocomplete="new-password">
+                    </label>
+                    <p id="registro-error" class="cuenta-error" hidden></p>
+                    <button type="submit" class="btn-cuenta">Registrarme</button>
+                </form>
+
+                <p class="cuenta-cambio">
+                    ¿Ya tienes cuenta?
+                    <button type="button" class="enlace-boton" id="ir-login">Inicia sesión</button>
+                </p>
+            </div>
+
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>Proyecto universitario - Universidad Tecnológica de Morelia</p>
+    </footer>
+</body>
+</html>

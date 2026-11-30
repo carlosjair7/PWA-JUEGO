@@ -1,0 +1,144 @@
+/* ===== CharlyBros · Splash screen + aviso sin conexión ===== */
+:root {
+  --cb-azul-1: #12408a;
+  --cb-azul-2: #0e2a5c;
+  --cb-arena: #d49a4a;
+  --cb-amarillo: #f5b82e;
+  --cb-aviso: #e8a82e;
+  --cb-texto-oscuro: #1b1b2f;
+  --cb-pixel: 'Press Start 2P', 'Courier New', monospace;
+}
+
+/* ---------- SPLASH ---------- */
+#cb-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, var(--cb-azul-1) 0%, var(--cb-azul-2) 100%);
+  color: #fff;
+  transition: opacity .5s ease, visibility .5s ease;
+  overflow: hidden;
+}
+#cb-splash.cb-oculto { opacity: 0; visibility: hidden; }
+
+.cb-splash__logo {
+  width: clamp(84px, 14vw, 120px);
+  height: auto;
+  image-rendering: pixelated;
+  margin-bottom: 18px;
+}
+.cb-splash__titulo {
+  font-family: var(--cb-pixel);
+  font-size: clamp(22px, 5vw, 44px);
+  letter-spacing: 1px;
+  margin: 0;
+  text-shadow: 3px 3px 0 rgba(0, 0, 0, .35);
+}
+.cb-splash__sub {
+  font-family: var(--cb-pixel);
+  font-size: clamp(6px, 1.2vw, 9px);
+  color: var(--cb-amarillo);
+  letter-spacing: 2px;
+  margin: 12px 0 26px;
+}
+.cb-splash__barra {
+  width: clamp(110px, 20vw, 150px);
+  height: 5px;
+  border: 1px solid rgba(255, 255, 255, .55);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.cb-splash__barra span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: rgba(255, 255, 255, .9);
+  animation: cb-carga 1.8s ease-out forwards;
+}
+@keyframes cb-carga {
+  0%   { width: 0; }
+  60%  { width: 65%; }
+  100% { width: 100%; }
+}
+
+.cb-splash__creditos {
+  position: absolute;
+  bottom: 22px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: var(--cb-pixel);
+  font-size: 6px;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, .8);
+  z-index: 2;
+}
+
+/* Dunas */
+.cb-splash__dunas {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 22%;
+  z-index: 1;
+}
+
+/* Nubes pixel */
+.cb-nube {
+  position: absolute;
+  background: rgba(255, 255, 255, .13);
+  box-shadow: 14px -8px 0 rgba(255, 255, 255, .13);
+  height: 10px;
+}
+.cb-nube--1 { width: 70px; top: 22%; left: 12%; }
+.cb-nube--2 { width: 50px; top: 30%; right: 14%; }
+
+/* ---------- AVISO SIN CONEXIÓN ---------- */
+#cb-offline {
+  position: fixed;
+  top: 76px;
+  left: 50%;
+  transform: translate(-50%, -20px);
+  width: min(560px, calc(100% - 32px));
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--cb-aviso);
+  color: var(--cb-texto-oscuro);
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s ease, transform .3s ease, visibility .3s ease;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+#cb-offline.cb-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+.cb-offline__icono {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--cb-texto-oscuro);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 15px;
+  line-height: 1;
+}
+.cb-offline__titulo { font-weight: 700; font-size: 14px; margin: 0; }
+.cb-offline__texto  { font-size: 12px; margin: 2px 0 0; opacity: .85; }
+
+@media (max-width: 600px) {
+  #cb-offline { top: 64px; }
+}

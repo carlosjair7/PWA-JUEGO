@@ -1,15 +1,28 @@
 // sw.js - Service Worker con Precaché e Intercepción Fetch
 
-const CACHE_NAME = 'juego-shell-v2';
+const CACHE_NAME = 'juego-shell-v4';
 const STATIC_ASSETS = [
     './',
     'index.html',
     'juego.html',
     'noticias.html',
     'descargas.html',
+    'ranking.html',
+    'login.html',
+    'cuenta.html',
+    'admin.html',
     'offline.html',
     'css/style.css',
+    'css/pwa-ui.css',
+    'js/pwa-ui.js',
+    'img/logo.svg',
     'js/app.js',
+    'js/firebase-config.js',
+    'js/sesion.js',
+    'js/ranking.js',
+    'js/login.js',
+    'js/cuenta.js',
+    'js/admin.js',
     'manifest.json',
     'images/icon-192x192.png',
     'images/icon-512x512.png',
