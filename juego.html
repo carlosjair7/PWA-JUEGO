@@ -11,8 +11,10 @@
     <link rel="apple-touch-icon" href="images/icon-192x192.png">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/pwa-ui.css">
-<script src="js/pwa-ui.js"></script>
+    <script src="js/pwa-ui.js"></script>
     <script src="js/app.js" defer></script>
+    <script src="js/instalar.js" defer></script>
+    <script src="js/login-drawer.js" defer></script>
 </head>
 <body>
     <header class="site-header">
@@ -28,90 +30,146 @@
                     <li><a href="noticias.html">Noticias</a></li>
                     <li><a href="descargas.html">Descargas</a></li>
                     <li><a href="ranking.html">Ranking</a></li>
-                     <li><a href="login.html">Login</a></li>
+                    <li><a href="login.html">Login</a></li>
+                    
                 </ul>
             </nav>
         </div>
     </header>
-
+     <script src="js/nav-sesion.js"></script>
     <main>
-        <h1>El juego</h1>
+        <div class="page-hero">
+            <h1>El juego</h1>
+            <p>Una aventura retro de plataformas en la Isla de Charls.</p>
+        </div>
 
+        <!-- Historia -->
         <section>
             <h2>Historia</h2>
-            <p>
-                La Isla de Charls siempre fue un lugar tranquilo, hasta que llegó la tormenta.
-                Las olas arrasaron la playa y dejaron la isla patas arriba: monedas regadas por
-                todas partes, palmeras caídas y criaturas furiosas saliendo de la arena.
-            </p>
-            <p>
-                Lo peor es que la tormenta se llevó el <strong>Diamante del Sol</strong>, el tesoro
-                que mantiene la isla en calma. Sin él, los gusanos de arena y los cangrejos
-                se volvieron agresivos y ahora bloquean cada camino.
-            </p>
-            <p>
-                Charls, no piensa quedarse de brazos cruzados.
-                Cruzará la playa, esquivará a todo bicho que se le ponga enfrente, juntará todas
-                las monedas que pueda y seguirá el rastro del Diamante hasta que caiga el atardecer.
-            </p>
-            <p>
-                Pero algo más acecha en las profundidades. Una amenaza carmesí espera al final del
-                camino: <strong>Don Crustaceo</strong>. ¿Podrá Charls recuperar el Diamante del Sol?
-            </p>
+            <div class="historia">
+                <div class="tarjeta">
+                    <p>
+                        La Isla de Charls siempre fue un lugar tranquilo, hasta que llegó la tormenta.
+                        Las olas arrasaron la playa y dejaron la isla patas arriba: monedas regadas por
+                        todas partes, palmeras caídas y criaturas furiosas saliendo de la arena.
+                    </p>
+                    <p>
+                        Lo peor es que la tormenta se llevó el <strong>Diamante del Sol</strong>, el tesoro
+                        que mantiene la isla en calma. Sin él, los gusanos de arena y los cangrejos
+                        se volvieron agresivos y ahora bloquean cada camino.
+                    </p>
+                    <p>
+                        Charls no piensa quedarse de brazos cruzados.
+                        Cruzará la playa, esquivará a todo bicho que se le ponga enfrente, juntará todas
+                        las monedas que pueda y seguirá el rastro del Diamante hasta que caiga el atardecer.
+                    </p>
+                    <p>
+                        Pero algo más acecha en las profundidades. Una amenaza carmesí espera al final del
+                        camino: <strong>Don Crustaceo</strong>. ¿Podrá Charls recuperar el Diamante del Sol?
+                    </p>
+                </div>
+
+                <div class="visor-wrap">
+                    <div class="visor">
+                        <img src="images/captura-juego.jpg" alt="Charls, un cerdito, en una playa de pixeles con una palmera y monedas por recoger">
+                    </div>
+                    <div class="chips">
+                        <span class="chip">Plataformas 2D</span>
+                        <span class="chip">Pixel art</span>
+                        
+                    </div>
+                </div>
+            </div>
         </section>
 
+        <!-- Cómo se juega -->
         <section>
             <h2>Cómo se juega</h2>
-            <ul class="lista-limpia">
-                <li>Corre y salta por los niveles.</li>
-                <li>Recoge todas las monedas que puedas.</li>
-                <li>Esquiva a los gusanos de arena y a los cangrejos.</li>
-                <li>Sigue el rastro del Diamante del Sol hasta el final de la isla.</li>
-            </ul>
+            <div class="tarjeta">
+                <ul class="lista-limpia reglas">
+                    <li>Corre y salta por los niveles.</li>
+                    <li>Recoge todas las monedas que puedas.</li>
+                    <li>Esquiva a los gusanos de arena y a los cangrejos.</li>
+                    <li>Sigue el rastro del Diamante del Sol hasta el final de la isla.</li>
+                </ul>
+            </div>
         </section>
 
+        <!-- Niveles: cambia las imágenes por tus capturas de cada nivel -->
         <section>
             <h2>Niveles</h2>
             <div class="paneles dos">
-                <div class="panel">
-                    <h3>Nivel 1: Playa tras la tormenta</h3>
-                    <p>Esquiva gusanos de arena y cangrejos furiosos mientras cruzas la playa.</p>
-                </div>
-                <div class="panel">
-                    <h3>Nivel 2: Atardecer</h3>
-                    <p>Sigue el rastro del Diamante del Sol por el resto de la isla cayendo el atardecer.</p>
-                </div>
+                <article class="tarjeta nivel">
+                    <div class="nivel-img">
+                        <img src="images/nivel1.jpeg" alt="Captura del nivel 1: la playa tras la tormenta" loading="lazy">
+                    </div>
+                    <div class="nivel-cuerpo">
+                        <span class="chip">Nivel 1</span>
+                        <h3>Playa tras la tormenta</h3>
+                        <p>Esquiva gusanos de arena y cangrejos furiosos mientras cruzas la playa.</p>
+                    </div>
+                </article>
+
+                <article class="tarjeta nivel">
+                    <div class="nivel-img">
+                        <img src="images/nivel2.jpeg" alt="Captura del nivel 2: el atardecer en la isla" loading="lazy">
+                    </div>
+                    <div class="nivel-cuerpo">
+                        <span class="chip">Nivel 2</span>
+                        <h3>Atardecer</h3>
+                        <p>Sigue el rastro del Diamante del Sol por el resto de la isla mientras cae el atardecer.</p>
+                    </div>
+                </article>
             </div>
         </section>
 
+        <!-- Personajes: en .avatar puedes cambiar la letra por <img src="images/..." alt=""> -->
+                <!-- Personajes: en .avatar puedes cambiar la letra por <img src="images/..." alt=""> -->
         <section>
-            <h2>Personajes</h2>
-            <div class="paneles dos">
-                <div class="panel">
-                    <h3>Charls, el cerdito</h3>
-                    <p>Nuestro protagonista. Pequeño, rápido y con debilidad por las monedas.</p>
-                </div>
-                <div class="panel">
-                    <h3>Gusanos de arena</h3>
-                    <p>Se esconden bajo la playa y atacan a quien pase distraído.</p>
-                </div>
-                <div class="panel">
-                    <h3>Cangrejos furiosos</h3>
-                    <p>Patrullan la orilla y no dejan pasar a nadie.</p>
-                </div>
-                <div class="panel">
-                    <h3>Don Crustaceo</h3>
-                    <p>El jefe final. Aguarda en las profundidades... <strong>próximamente</strong>.</p>
-                </div>
+    <h2>Personajes</h2>
+    <div class="paneles dos">
+        <div class="tarjeta personaje">
+            <div class="avatar" aria-hidden="true">
+                <img src="images/charls.png" alt="" width="64" height="64" loading="lazy">
             </div>
-        </section>
-
-        <section>
-            <h2>Capturas</h2>
-            <div class="marco">
-                <img src="images/captura-juego.jpg" alt="Captura del juego: un cerdito en una playa de pixeles, con una palmera y monedas por recoger">
+            <div>
+                <h3>Charls</h3>
+                <span class="chip">Protagonista</span>
+                <p>Pequeño, rápido y con debilidad por las monedas.</p>
             </div>
-        </section>
+        </div>
+        <div class="tarjeta personaje enemigo">
+            <div class="avatar" aria-hidden="true">
+                <img src="images/gusano.png" alt="" width="64" height="64" loading="lazy">
+            </div>
+            <div>
+                <h3>Gusanos de arena</h3>
+                <span class="chip">Enemigo</span>
+                <p>Se esconden bajo la playa y atacan a quien pase distraído.</p>
+            </div>
+        </div>
+        <div class="tarjeta personaje enemigo">
+            <div class="avatar" aria-hidden="true">
+                <img src="images/cangrejo.png" alt="" width="64" height="64" loading="lazy">
+            </div>
+            <div>
+                <h3>Cangrejos furiosos</h3>
+                <span class="chip">Enemigo</span>
+                <p>Patrullan la orilla y no dejan pasar a nadie.</p>
+            </div>
+        </div>
+        <div class="tarjeta personaje enemigo">
+            <div class="avatar" aria-hidden="true">
+                <img src="images/kingcangrejo.png" alt="" width="64" height="64" loading="lazy">
+            </div>
+            <div>
+                <h3>King Cangrejo</h3>
+                <span class="chip">Jefe final</span>
+                <p>Aguarda en las profundidades... </p>
+            </div>
+        </div>
+    </div>
+</section>
     </main>
 
     <footer class="site-footer">

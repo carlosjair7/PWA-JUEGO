@@ -1,0 +1,453 @@
+/* Admin: se carga DESPUÉS de style.css y solo afecta a admin.html */
+
+.admin {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* ---------- Encabezado ---------- */
+.admin-encabezado {
+    text-align: center;
+    margin-bottom: 2.25rem;
+}
+
+.admin-encabezado h1 {
+    margin-bottom: 1rem;
+}
+
+/* Línea a cada lado del subtítulo */
+.admin-encabezado h2 {
+    max-width: 380px;
+    margin: 0 auto;
+    justify-content: center;
+    font-size: 0.7rem;
+    color: var(--texto-suave);
+}
+
+.admin-encabezado h2::before {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background: var(--borde);
+}
+
+.admin-cargando {
+    max-width: none;
+    margin: 0 auto 2rem;
+    text-align: center;
+    color: var(--texto-suave);
+}
+
+/* ---------- Barra de acciones ---------- */
+.admin-barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.admin-barra-texto {
+    max-width: none;
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--texto-suave);
+}
+
+/* ---------- Botones (estilo pixel) ---------- */
+.btn-admin {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0.85rem 1.4rem;
+    cursor: pointer;
+    font-family: var(--fuente-pixel);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    color: #1a1305;
+    background: var(--acento);
+    border: 2px solid var(--acento);
+    border-radius: 6px;
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5);
+    transition: transform 0.1s, box-shadow 0.1s, background 0.15s, color 0.15s;
+}
+
+.btn-admin svg {
+    width: 12px;
+    height: 12px;
+    fill: currentColor;
+}
+
+.btn-admin:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.5);
+}
+
+.btn-admin:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5);
+}
+
+.btn-admin:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+.btn-admin:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+    transform: none;
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5);
+}
+
+/* Botón secundario: contorno */
+.btn-sec {
+    color: var(--texto);
+    background: transparent;
+    border-color: var(--borde-fuerte);
+}
+
+.btn-sec:hover {
+    border-color: var(--texto-suave);
+}
+
+/* ---------- Mensaje ---------- */
+.admin-mensaje {
+    max-width: none;
+    margin: 0 0 1.5rem;
+    padding: 0.8rem 1rem;
+    text-align: center;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: var(--texto);
+    background: rgba(245, 197, 66, 0.08);
+    border: 2px solid rgba(245, 197, 66, 0.45);
+    border-radius: 6px;
+}
+
+/* sesion.js agrega esta clase cuando es un error */
+.admin-mensaje.cuenta-error {
+    color: #ffb4b4;
+    background: rgba(220, 60, 60, 0.12);
+    border-color: #c94a4a;
+}
+
+/* ---------- Formularios ---------- */
+.admin-form {
+    margin-bottom: 2rem;
+    padding: 1.75rem;
+    background:
+        linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.012)),
+        var(--panel);
+    border: 2px solid var(--acento);
+    border-radius: 8px;
+    box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.45);
+}
+
+.admin-form-titulo {
+    margin: 0 0 1.25rem;
+    font-family: var(--fuente-pixel);
+    font-size: 0.9rem;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--acento);
+}
+
+.admin-correo {
+    max-width: none;
+    margin: -0.5rem 0 1.25rem;
+    font-size: 0.95rem;
+    color: var(--texto-suave);
+    overflow-wrap: anywhere;
+}
+
+.admin-campos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.1rem 1.25rem;
+}
+
+.admin-campos .ancho-total {
+    grid-column: 1 / -1;
+}
+
+.admin-form label {
+    display: grid;
+    gap: 0.45rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+}
+
+.admin-form input {
+    width: 100%;
+    padding: 0.8rem 0.9rem;
+    font: inherit;
+    font-size: 1rem;
+    letter-spacing: normal;
+    text-transform: none;
+    color: inherit;
+    background: rgba(0, 0, 0, 0.3);
+    border: 2px solid var(--borde-fuerte);
+    border-radius: 6px;
+    box-shadow: inset 3px 3px 0 rgba(0, 0, 0, 0.35);
+    transition: border-color 0.15s;
+}
+
+.admin-form input:hover {
+    border-color: var(--texto-suave);
+}
+
+.admin-form input:focus {
+    outline: none;
+    border-color: var(--acento);
+}
+
+.admin-form input:focus-visible {
+    outline: 2px solid var(--acento);
+    outline-offset: 2px;
+}
+
+.admin-form-botones {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--borde);
+}
+
+/* ---------- Tabla ---------- */
+.admin-tabla-contenedor {
+    overflow-x: auto;
+    background:
+        linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.012)),
+        var(--panel);
+    border: 2px solid var(--borde-fuerte);
+    border-radius: 8px;
+    box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.45);
+}
+
+.admin-tabla {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+}
+
+.admin-tabla th {
+    padding: 0.9rem 1.1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-align: left;
+    color: var(--texto-suave);
+    border-bottom: 2px solid var(--borde-fuerte);
+}
+
+.admin-tabla td {
+    padding: 0.85rem 1.1rem;
+    border-bottom: 1px solid var(--borde);
+    vertical-align: middle;
+}
+
+.admin-tabla tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.admin-tabla tbody tr:hover td {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+/* Jugador */
+.admin-tabla td:nth-child(1) {
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+/* Correo */
+.admin-tabla td:nth-child(2) {
+    font-size: 0.9rem;
+    color: var(--texto-suave);
+    overflow-wrap: anywhere;
+}
+
+/* Puntos, nivel y monedas a la derecha */
+.admin-tabla th:nth-child(n + 3):nth-child(-n + 5),
+.admin-tabla td:nth-child(n + 3):nth-child(-n + 5) {
+    text-align: right;
+}
+
+.admin-tabla td:nth-child(3) {
+    font-weight: 600;
+    color: var(--acento);
+}
+
+/* Acciones: style.css define .acciones como flex con margen, aquí se anula */
+.admin-tabla td.acciones {
+    display: table-cell;
+    margin: 0;
+    white-space: nowrap;
+    text-align: right;
+}
+
+.admin-tabla th:last-child {
+    text-align: right;
+}
+
+/* Botones pequeños de cada fila (los crea admin.js) */
+.btn-mini {
+    margin-left: 0.4rem;
+    padding: 0.4rem 0.7rem;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--texto);
+    background: transparent;
+    border: 2px solid var(--borde-fuerte);
+    border-radius: 5px;
+    transition: color 0.15s, background 0.15s, border-color 0.15s;
+}
+
+.btn-mini:first-child {
+    margin-left: 0;
+}
+
+.btn-mini:hover {
+    color: #1a1305;
+    background: var(--acento);
+    border-color: var(--acento);
+}
+
+.btn-mini[data-accion="borrar"] {
+    color: #ffb4b4;
+    border-color: #8f3a3a;
+}
+
+.btn-mini[data-accion="borrar"]:hover {
+    color: #1a0808;
+    background: #ff8a8a;
+    border-color: #ff8a8a;
+}
+
+.btn-mini:focus-visible {
+    outline: 2px solid var(--acento);
+    outline-offset: 2px;
+}
+
+/* ---------- Pie ---------- */
+.admin-pie {
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+/* ---------- Móvil: la tabla se vuelve tarjetas ---------- */
+@media (max-width: 700px) {
+    .admin-barra {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    .admin-form {
+        padding: 1.4rem 1.15rem;
+    }
+
+    .admin-campos {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-form-botones {
+        flex-direction: column-reverse;
+    }
+
+    .admin-form-botones .btn-admin {
+        width: 100%;
+    }
+
+    .admin-tabla-contenedor {
+        overflow: visible;
+        background: none;
+        border: 0;
+        box-shadow: none;
+    }
+
+    .admin-tabla,
+    .admin-tabla tbody {
+        display: block;
+        min-width: 0;
+    }
+
+    .admin-tabla thead {
+        display: none;
+    }
+
+    .admin-tabla tr {
+        display: block;
+        margin-bottom: 1.25rem;
+        padding: 0.4rem 1.1rem 1rem;
+        background:
+            linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.012)),
+            var(--panel);
+        border: 2px solid var(--borde-fuerte);
+        border-radius: 8px;
+        box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.45);
+    }
+
+    .admin-tabla td {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.55rem 0;
+        text-align: right;
+        border-bottom: 1px solid var(--borde);
+    }
+
+    .admin-tabla tbody tr:hover td {
+        background: none;
+    }
+
+    .admin-tabla tbody tr:last-child td {
+        border-bottom: 1px solid var(--borde);
+    }
+
+    /* Etiquetas de cada dato */
+    .admin-tabla td:nth-child(1)::before { content: 'Jugador'; }
+    .admin-tabla td:nth-child(2)::before { content: 'Correo'; }
+    .admin-tabla td:nth-child(3)::before { content: 'Puntos'; }
+    .admin-tabla td:nth-child(4)::before { content: 'Nivel'; }
+    .admin-tabla td:nth-child(5)::before { content: 'Monedas'; }
+
+    .admin-tabla td::before {
+        flex: none;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--texto-suave);
+    }
+
+    /* La fila de botones ocupa todo el ancho */
+    .admin-tabla td.acciones {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 0.5rem;
+        padding: 0.9rem 0 0;
+        border-bottom: 0 !important;
+    }
+
+    .admin-tabla td.acciones .btn-mini {
+        flex: 1;
+        margin: 0;
+        padding: 0.6rem 0.5rem;
+    }
+}

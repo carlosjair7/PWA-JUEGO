@@ -26,19 +26,48 @@ const formEditar = $('form-usuario');
 const formCrear = $('form-crear');
 let usuarios = [];
 let editandoId = null;
+let cerrandoSesion = false;   // evita que onAuthStateChanged mande a login al salir
+
+// replace: la página no queda en el historial, así "atrás" no vuelve aquí
+function irA(pagina) {
+    window.location.replace(pagina);
+}
+
+// Borra de la pantalla todos los datos del panel
+function limpiarPantalla() {
+    usuarios = [];
+    editandoId = null;
+    $('admin-cuerpo').replaceChildren();
+    formEditar.reset();
+    formEditar.hidden = true;
+    formCrear.reset();
+    formCrear.hidden = true;
+    $('admin-contenido').hidden = true;
+}
 
 onAuthStateChanged(auth, user => {
     if (!user) {
-        window.location.href = 'login.html';
+        limpiarPantalla();
+        if (!cerrandoSesion) irA('login.html');   // entrada directa sin sesión
         return;
     }
     if (!esAdmin(user)) {
-        window.location.href = 'cuenta.html';
+        limpiarPantalla();
+        irA('cuenta.html');
         return;
     }
     $('admin-cargando').hidden = true;
     $('admin-contenido').hidden = false;
     cargarUsuarios();
+});
+
+// Al volver con "atrás" el navegador puede restaurar la página desde su
+// caché sin ejecutar nada. Si ya no hay sesión de admin, se saca al usuario.
+window.addEventListener('pageshow', evento => {
+    if (evento.persisted && !esAdmin(auth.currentUser)) {
+        limpiarPantalla();
+        irA('login.html');
+    }
 });
 
 // ====== LEER ======
@@ -52,7 +81,7 @@ async function cargarUsuarios() {
         );
 
         usuarios = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        tbody.innerHTML = '';
+        tbody.replaceChildren();
 
         usuarios.forEach(u => {
             const fila = document.createElement('tr');
@@ -209,6 +238,14 @@ formEditar.addEventListener('submit', async e => {
 $('btn-cancelar').addEventListener('click', cerrarEditar);
 
 $('btn-salir').addEventListener('click', async () => {
-    await signOut(auth);
-    window.location.href = 'login.html';
+    cerrandoSesion = true;
+    limpiarPantalla();
+    try { localStorage.removeItem('cb-sesion'); } catch (e) {}
+
+    try {
+        await signOut(auth);
+    } catch (err) {
+        console.error('Error al cerrar sesión:', err.code, err.message);
+    }
+    irA('index.html');
 });

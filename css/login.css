@@ -1,154 +1,329 @@
-/* ===== CharlyBros · Login (tarjeta blanca centrada) ===== */
-body.pagina-login [hidden] { display: none !important; }
+/* Login: se carga DESPUÉS de style.css y solo afecta a login.html */
 
-body.pagina-login {
-  min-height: 100vh;
-  min-height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-  background: #fff;
+.pagina-login main {
+    display: grid;
+    place-items: center;
+    min-height: calc(100vh - 6rem);
+    padding: 2rem 1rem;
 }
 
-/* Contenido centrado */
-body.pagina-login main {
-  flex: 1;
-  display: grid;
-  place-items: center;
-  padding: 24px 16px;
+/* Que [hidden] siempre gane sobre los display de abajo */
+.cuenta [hidden] {
+    display: none !important;
 }
 
-/* Tarjeta blanca */
-body.pagina-login .cuenta {
-  width: min(400px, 100%);
-  box-sizing: border-box;
-  background: #fff;
-  color: #1b1b2f;
-  border-radius: 12px;
-  padding: 32px 28px;
-  border: 1px solid #e3e7ef;
-  box-shadow: 0 10px 30px rgba(18, 64, 138, .12);
-}
-body.pagina-login .cuenta-logo {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 24px;
-  text-decoration: none;
-}
-body.pagina-login .cuenta-logo img {
-  width: 64px;
-  height: 64px;
-  image-rendering: pixelated;
-}
-body.pagina-login .cuenta-logo span {
-  font-family: var(--cb-pixel, 'Press Start 2P', monospace);
-  font-size: 14px;
-  color: #12408a;
-}
-body.pagina-login .cuenta h1 {
-  text-align: center;
-  margin: 0 0 8px;
-  font-family: var(--cb-pixel, 'Press Start 2P', monospace);
-  font-size: clamp(15px, 4vw, 19px);
-  line-height: 1.4;
-  color: #12408a;
-  text-shadow: none;
-}
-body.pagina-login .cuenta p {
-  text-align: center;
-  margin: 0 0 20px;
-  font-size: 14px;
-  color: #5a6275;
+/* ---------- Tarjeta ---------- */
+.cuenta {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 2rem 1.75rem;
+    background:
+        linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.012)),
+        var(--panel);
+    border: 2px solid var(--borde-fuerte);
+    border-radius: 8px;
+    box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.45);
 }
 
-/* Formulario */
-body.pagina-login .form-cuenta {
-  display: grid;
-  gap: 16px;
-}
-body.pagina-login .form-cuenta label {
-  display: grid;
-  gap: 6px;
-  font-size: 13px;
-  font-weight: 600;
-  color: #1b1b2f;
-}
-body.pagina-login .form-cuenta input {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 11px 12px;
-  font-size: 15px;
-  color: #1b1b2f;
-  background: #fff;
-  border: 1.5px solid #cdd3e0;
-  border-radius: 8px;
-  outline: none;
-  transition: border-color .15s, box-shadow .15s;
-}
-body.pagina-login .form-cuenta input:focus {
-  border-color: #12408a;
-  box-shadow: 0 0 0 3px rgba(18, 64, 138, .18);
+/* ---------- Logo ---------- */
+.cuenta-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 1.75rem;
+    text-decoration: none;
+    font-family: var(--fuente-pixel);
+    font-size: 0.85rem;
+    color: var(--acento);
 }
 
-/* Botón */
-body.pagina-login .btn-cuenta {
-  width: 100%;
-  padding: 12px;
-  font-size: 15px;
-  font-weight: 700;
-  color: #1b1b2f;
-  background: #f5b82e;
-  border: 0;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: background .15s, transform .05s;
-}
-body.pagina-login .btn-cuenta:hover { background: #e8a82e; }
-body.pagina-login .btn-cuenta:active { transform: translateY(1px); }
-
-/* Error */
-body.pagina-login .cuenta-error {
-  margin: 0;
-  padding: 10px 12px;
-  font-size: 13px;
-  color: #b3261e;
-  background: #fdecea;
-  border-radius: 8px;
+.cuenta-logo img {
+    width: 40px;
+    height: 40px;
+    image-rendering: pixelated;
 }
 
-/* Cambio entre login y registro */
-body.pagina-login .cuenta .cuenta-cambio {
-  margin: 20px 0 0;
-  text-align: center;
-  font-size: 14px;
-  color: #5a6275;
-}
-body.pagina-login .enlace-boton {
-  padding: 0;
-  font: inherit;
-  font-weight: 700;
-  color: #12408a;
-  background: none;
-  border: 0;
-  text-decoration: underline;
-  cursor: pointer;
+/* ---------- Títulos ---------- */
+.cuenta h1 {
+    margin: 0 0 0.6rem;
+    text-align: center;
+    font-family: var(--fuente-pixel);
+    font-size: 1.4rem;
+    line-height: 1.3;
+    color: var(--acento);
 }
 
-/* Footer */
-body.pagina-login .site-footer {
-  background: transparent;
-  border: 0;
-  text-align: center;
-  padding: 16px;
-}
-body.pagina-login .site-footer p {
-  margin: 0;
-  font-size: 12px;
-  color: #6b7385;
+.cuenta h1 + p {
+    max-width: none;
+    margin: 0 0 1.75rem;
+    text-align: center;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--texto-suave);
 }
 
+/* ---------- Formulario ---------- */
+.form-cuenta {
+    display: grid;
+    gap: 1.1rem;
+}
+
+.form-cuenta label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+}
+
+.form-cuenta input {
+    width: 100%;
+    padding: 0.8rem 0.9rem;
+    font: inherit;
+    font-size: 1rem;
+    letter-spacing: normal;
+    text-transform: none;
+    color: inherit;
+    background: rgba(0, 0, 0, 0.3);
+    border: 2px solid var(--borde-fuerte);
+    border-radius: 6px;
+    box-shadow: inset 3px 3px 0 rgba(0, 0, 0, 0.35);
+    transition: border-color 0.15s;
+}
+
+.form-cuenta input:hover {
+    border-color: var(--texto-suave);
+}
+
+.form-cuenta input:focus {
+    outline: none;
+    border-color: var(--acento);
+}
+
+.form-cuenta input:focus-visible {
+    outline: 2px solid var(--acento);
+    outline-offset: 2px;
+}
+
+/* ---------- Campos con aviso de error ---------- */
+.campo {
+    display: grid;
+    gap: 0.45rem;
+}
+
+.campo-cab {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.contador {
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--texto-suave);
+}
+
+.contador.excedido {
+    color: #ff8a8a;
+    font-weight: 700;
+}
+
+.form-cuenta input.invalido {
+    border-color: #c94a4a;
+    background: rgba(220, 60, 60, 0.08);
+}
+
+.form-cuenta input.invalido:focus {
+    border-color: #ff8a8a;
+}
+
+.campo-error {
+    max-width: none;
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.4;
+    color: #ff9b9b;
+}
+
+.campo-error::before {
+    content: '! ';
+    font-family: var(--fuente-pixel);
+    font-size: 0.7rem;
+}
+
+/* ---------- Ver / ocultar contraseña ---------- */
+.campo-password {
+    position: relative;
+}
+
+.campo-password input {
+    padding-right: 3.2rem;
+}
+
+.ver-pass {
+    position: absolute;
+    top: 50%;
+    right: 0.5rem;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: 2.3rem;
+    height: 2.3rem;
+    padding: 0;
+    cursor: pointer;
+    color: var(--texto-suave);
+    background: transparent;
+    border: 0;
+    border-radius: 6px;
+}
+
+.ver-pass svg {
+    width: 22px;
+    height: 11px;
+    fill: currentColor;
+}
+
+.ver-pass .tachado {
+    stroke: currentColor;
+    stroke-width: 1.2;
+    opacity: 0;
+}
+
+.ver-pass[aria-pressed="true"] {
+    color: var(--acento);
+}
+
+.ver-pass[aria-pressed="true"] .tachado {
+    opacity: 1;
+}
+
+.ver-pass:hover {
+    color: var(--acento);
+}
+
+.ver-pass:focus-visible {
+    outline: 2px solid var(--acento);
+    outline-offset: 1px;
+}
+
+/* ---------- Mensaje de error general ---------- */
+.cuenta-error {
+    max-width: none;
+    margin: 0;
+    padding: 0.7rem 0.9rem;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: #ffb4b4;
+    background: rgba(220, 60, 60, 0.12);
+    border: 2px solid #c94a4a;
+    border-radius: 6px;
+}
+
+/* ---------- Botón principal (estilo pixel) ---------- */
+.btn-cuenta {
+    margin-top: 0.4rem;
+    padding: 0.95rem 1.2rem;
+    cursor: pointer;
+    font-family: var(--fuente-pixel);
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    color: #1a1305;
+    background: var(--acento);
+    border: 2px solid var(--acento);
+    border-radius: 6px;
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5);
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.btn-cuenta:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.5);
+}
+
+.btn-cuenta:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5);
+}
+
+.btn-cuenta:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+.btn-cuenta:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+    transform: none;
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- Cambio login <-> registro ---------- */
+.cuenta-cambio {
+    max-width: none;
+    margin: 1.5rem 0 0;
+    padding-top: 1.25rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--texto-suave);
+    border-top: 1px solid var(--borde);
+}
+
+.enlace-boton {
+    padding: 0;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+    color: var(--acento);
+    background: none;
+    border: 0;
+    border-bottom: 2px solid transparent;
+}
+
+.enlace-boton:hover {
+    border-bottom-color: var(--acento);
+}
+
+.enlace-boton:focus-visible {
+    outline: 2px solid var(--acento);
+    outline-offset: 3px;
+}
+
+/* ---------- Móvil ---------- */
 @media (max-width: 480px) {
-  body.pagina-login .cuenta { padding: 24px 20px; }
+    .cuenta {
+        padding: 1.5rem 1.15rem;
+    }
+
+    .cuenta h1 {
+        font-size: 1.15rem;
+    }
+}
+/* ---------- login.html dentro del cajón lateral ---------- */
+html.embebido body {
+    min-height: 0;
+    background-image: none;
+    background-color: var(--fondo);
+}
+
+html.embebido .site-footer,
+html.embebido #cb-splash,
+html.embebido #cb-offline {
+    display: none !important;
+}
+
+html.embebido .pagina-login main {
+    min-height: 100vh;
+    padding: 4.5rem 1.5rem 2rem;
+}
+
+/* Sin tarjeta: el panel ya es la tarjeta */
+html.embebido .cuenta {
+    max-width: none;
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
 }

@@ -15,17 +15,42 @@ import { esAdmin, mensaje, PROGRESO_INICIAL } from './sesion.js';
 
 const $ = id => document.getElementById(id);
 let refJugador = null;
+let cerrandoSesion = false;   // evita que onAuthStateChanged mande a login al salir
+
+// replace: la página no queda en el historial, así "atrás" no vuelve aquí
+function irA(pagina) {
+    window.location.replace(pagina);
+}
+
+// Borra de la pantalla todo dato personal
+function limpiarPantalla() {
+    refJugador = null;
+    $('jugador-datos').hidden = true;
+    $('btn-reiniciar').hidden = true;
+    ['d-username', 'd-email', 'd-score', 'd-level', 'd-coins']
+        .forEach(id => { $(id).textContent = ''; });
+}
 
 onAuthStateChanged(auth, user => {
     if (!user) {
-        window.location.href = 'login.html';
+        limpiarPantalla();
+        if (!cerrandoSesion) irA('login.html');   // entrada directa sin sesión
         return;
     }
     if (esAdmin(user)) {
-        window.location.href = 'admin.html';
+        irA('admin.html');
         return;
     }
     cargarJugador(user);
+});
+
+// Al volver con "atrás" el navegador puede restaurar la página desde su
+// caché sin ejecutar nada. Si ya no hay sesión, se saca al usuario.
+window.addEventListener('pageshow', evento => {
+    if (evento.persisted && !auth.currentUser) {
+        limpiarPantalla();
+        irA('login.html');
+    }
 });
 
 async function cargarJugador(user) {
@@ -40,9 +65,7 @@ async function cargarJugador(user) {
         $('jugador-cargando').hidden = true;
 
         if (snap.empty) {
-            refJugador = null;
-            $('jugador-datos').hidden = true;
-            $('btn-reiniciar').hidden = true;
+            limpiarPantalla();
             mensaje(msg, 'Todavía no hay datos de juego para esta cuenta.');
             return;
         }
@@ -87,6 +110,14 @@ $('btn-reiniciar').addEventListener('click', async () => {
 });
 
 $('btn-salir').addEventListener('click', async () => {
-    await signOut(auth);
-    window.location.href = 'login.html';
+    cerrandoSesion = true;
+    limpiarPantalla();
+    try { localStorage.removeItem('cb-sesion'); } catch (e) {}
+
+    try {
+        await signOut(auth);
+    } catch (err) {
+        console.error('Error al cerrar sesión:', err.code, err.message);
+    }
+    irA('index.html');
 });

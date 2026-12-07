@@ -10,11 +10,12 @@
     <link rel="apple-touch-icon" href="images/icon-192x192.png">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/pwa-ui.css">
-<script src="js/pwa-ui.js"></script>
+    <link rel="stylesheet" href="css/admin.css">
+    <script src="js/pwa-ui.js"></script>
     <script type="module" src="./js/app.js"></script>
     <script type="module" src="./js/admin.js"></script>
 </head>
-<body>
+<body class="pagina-admin">
     <header class="site-header">
         <div class="header-inner">
             <a class="logo" href="index.html">
@@ -35,74 +36,91 @@
     </header>
 
     <main>
-        <section class="cuenta">
-            <h1>Panel de administración</h1>
+        <section class="admin">
+            <div class="admin-encabezado">
+                <h1>Administración</h1>
+                <h2>PANEL DE JUGADORES</h2>
+            </div>
 
-            <p id="admin-cargando">Verificando sesión...</p>
+            <p id="admin-cargando" class="admin-cargando">Verificando sesión...</p>
 
             <div id="admin-contenido" hidden>
 
-                <div class="cuenta-botones">
-                    <button type="button" id="btn-agregar" class="btn-cuenta">Agregar usuario</button>
+                <!-- Barra de acciones -->
+                <div class="admin-barra">
+                   
+                    <button type="button" id="btn-agregar" class="btn-admin">
+                        <svg viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true">
+                            <rect x="3" y="0" width="1" height="7"/>
+                            <rect x="0" y="3" width="7" height="1"/>
+                        </svg>
+                        Agregar usuario
+                    </button>
                 </div>
 
+                <!-- Mensajes -->
+                <p id="admin-mensaje" class="admin-mensaje" hidden></p>
+
                 <!-- CREAR -->
-                <form id="form-crear" class="form-cuenta" hidden>
-                    <h2>Agregar usuario</h2>
+                <form id="form-crear" class="admin-form" hidden>
+                    <h3 class="admin-form-titulo">Agregar usuario</h3>
 
-                    <label>Nombre de jugador
-                        <input type="text" id="c-username" required maxlength="20">
-                    </label>
-                    <label>Correo
-                        <input type="email" id="c-email" required autocomplete="off">
-                    </label>
-                    <label>Contraseña (mínimo 6 caracteres)
-                        <input type="password" id="c-password" required minlength="6" autocomplete="new-password">
-                    </label>
-                    <label>Puntos
-                        <input type="number" id="c-score" value="0" min="0" required>
-                    </label>
-                    <label>Nivel
-                        <input type="number" id="c-level" value="1" min="1" required>
-                    </label>
-                    <label>Monedas
-                        <input type="number" id="c-coins" value="0" min="0" required>
-                    </label>
+                    <div class="admin-campos">
+                        <label>Nombre de jugador
+                            <input type="text" id="c-username" required maxlength="20">
+                        </label>
+                        <label>Correo
+                            <input type="email" id="c-email" required autocomplete="off">
+                        </label>
+                        <label>Contraseña (mínimo 6 caracteres)
+                            <input type="password" id="c-password" required minlength="6" autocomplete="new-password">
+                        </label>
+                        <label>Puntos
+                            <input type="number" id="c-score" value="0" min="0" required>
+                        </label>
+                        <label>Nivel
+                            <input type="number" id="c-level" value="1" min="1" required>
+                        </label>
+                        <label>Monedas
+                            <input type="number" id="c-coins" value="0" min="0" required>
+                        </label>
+                    </div>
 
-                    <div class="cuenta-botones">
-                        <button type="submit" class="btn-cuenta">Crear usuario</button>
-                        <button type="button" id="btn-cancelar-crear" class="btn-cuenta">Cancelar</button>
+                    <div class="admin-form-botones">
+                        <button type="button" id="btn-cancelar-crear" class="btn-admin btn-sec">Cancelar</button>
+                        <button type="submit" class="btn-admin">Crear usuario</button>
                     </div>
                 </form>
 
                 <!-- EDITAR -->
-                <form id="form-usuario" class="form-cuenta" hidden>
-                    <h2>Editar usuario</h2>
+                <form id="form-usuario" class="admin-form" hidden>
+                    <h3 class="admin-form-titulo">Editar usuario</h3>
                     <p id="f-correo" class="admin-correo"></p>
 
-                    <label>Nombre de jugador
-                        <input type="text" id="f-username" required>
-                    </label>
-                    <label>Puntos
-                        <input type="number" id="f-score" min="0" required>
-                    </label>
-                    <label>Nivel
-                        <input type="number" id="f-level" min="1" required>
-                    </label>
-                    <label>Monedas
-                        <input type="number" id="f-coins" min="0" required>
-                    </label>
+                    <div class="admin-campos">
+                        <label class="ancho-total">Nombre de jugador
+                            <input type="text" id="f-username" required>
+                        </label>
+                        <label>Puntos
+                            <input type="number" id="f-score" min="0" required>
+                        </label>
+                        <label>Nivel
+                            <input type="number" id="f-level" min="1" required>
+                        </label>
+                        <label>Monedas
+                            <input type="number" id="f-coins" min="0" required>
+                        </label>
+                    </div>
 
-                    <div class="cuenta-botones">
-                        <button type="submit" class="btn-cuenta">Guardar cambios</button>
-                        <button type="button" id="btn-cancelar" class="btn-cuenta">Cancelar</button>
+                    <div class="admin-form-botones">
+                        <button type="button" id="btn-cancelar" class="btn-admin btn-sec">Cancelar</button>
+                        <button type="submit" class="btn-admin">Guardar cambios</button>
                     </div>
                 </form>
 
-                <p id="admin-mensaje" hidden></p>
-
-                <div class="ranking-tabla-contenedor">
-                    <table class="ranking-tabla">
+                <!-- TABLA -->
+                <div class="admin-tabla-contenedor">
+                    <table class="admin-tabla">
                         <thead>
                             <tr>
                                 <th>Jugador</th>
@@ -117,8 +135,8 @@
                     </table>
                 </div>
 
-                <div class="cuenta-botones">
-                    <button type="button" id="btn-salir" class="btn-cuenta">Cerrar sesión</button>
+                <div class="admin-pie">
+                    <button type="button" id="btn-salir" class="btn-admin btn-sec">Cerrar sesión</button>
                 </div>
             </div>
         </section>

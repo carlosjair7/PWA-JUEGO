@@ -4,17 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Noticias | CharlyBros</title>
-    <meta name="description" content="Novedades y actualizaciones de CharlyBros.">
+    <meta name="description" content="Novedades y lo que viene para CharlyBros.">
     <meta name="theme-color" content="#12204A">
     <link rel="manifest" href="manifest.json">
     <link rel="icon" href="images/icon-192x192.png">
     <link rel="apple-touch-icon" href="images/icon-192x192.png">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/noticias.css">
     <link rel="stylesheet" href="css/pwa-ui.css">
-<script src="js/pwa-ui.js"></script>
-    <script src="js/app.js" defer></script>
+    <script src="js/pwa-ui.js"></script>
+    <script type="module" src="./js/app.js"></script>
+    <script src="js/login-drawer.js" defer></script>
 </head>
-<body>
+<body class="pagina-noticias">
     <header class="site-header">
         <div class="header-inner">
             <a class="logo" href="index.html">
@@ -33,23 +35,27 @@
             </nav>
         </div>
     </header>
+     <script src="js/nav-sesion.js"></script>
+    <main>
+        <div class="page-hero">
+            <h1>Próximamente</h1>
+           
+        </div>
 
-    <main class="page">
-        <section class="page-hero">
-            <h1>Noticias</h1>
-            <p>Novedades y lo que viene para el juego.</p>
-        </section>
-
-        <section class="noticias-grid">
+        <div class="noticias-grid">
             <article class="noticia-card">
+                <div class="noticia-img">
+                    <!-- Cambia el src por la imagen que ya usas de Don Crustaceo -->
+                    <img src="images/doncrustaceo.jpeg" alt="Don Crustaceo, un cangrejo rojo gigante en el fondo del mar, en pixel art">
+                </div>
                 <div class="noticia-cuerpo">
-                    <time>⚠ Próximamente</time>
+                    <p class="noticia-estado">&#9888;&#xFE0E; Próximamente en CharlyBros</p>
                     <h2>Nivel 3: Don Crustaceo</h2>
                     <p>Una amenaza carmesí acecha las profundidades. El jefe final aguarda. ¿Sobrevivirás a su furia?</p>
                     <span class="etiqueta">Bloqueado - Jefe final</span>
                 </div>
             </article>
-        </section>
+        </div>
     </main>
 
     <footer class="site-footer">

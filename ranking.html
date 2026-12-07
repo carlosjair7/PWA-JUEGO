@@ -15,6 +15,7 @@
     <script src="js/pwa-ui.js"></script>
     <script type="module" src="./js/app.js"></script>
     <script type="module" src="./js/ranking.js"></script>
+    <script src="js/login-drawer.js" defer></script>
 </head>
 <body class="pagina-ranking">
     <header class="site-header">
@@ -35,33 +36,68 @@
             </nav>
         </div>
     </header>
-
+    <script src="js/nav-sesion.js"></script>
     <main>
-        <section class="ranking">
-            <div class="ranking-encabezado">
-                <h1>Ranking</h1>
-                <h2>TOP GLOBAL</h2>
-            </div>
+    <section class="ranking">
+        <div class="ranking-encabezado">
+            <h1>Ranking</h1>
+            <h2>TOP GLOBAL</h2>
+        </div>
 
-            <p id="ranking-estado">Cargando ranking...</p>
+        <p id="ranking-estado">Cargando ranking...</p>
 
-            <div class="ranking-tabla-contenedor">
-                <table class="ranking-tabla">
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>Jugador</th>
-                            <th>Puntos</th>
-                            <th>Nivel</th>
-                            <th>Monedas</th>
-                        </tr>
-                    </thead>
-                    <tbody id="ranking-cuerpo"></tbody>
-                </table>
-            </div>
-        </section>
-    </main>
+        <!-- Podio (top 3) -->
+        <div class="podio" id="ranking-podio">
+            <article class="podio-item puesto-2">
+                <p class="podio-puesto">#2</p>
+                <p class="podio-nombre">Jair Prieto D</p>
+                <div class="podio-datos">
+                    <p class="podio-pts">2230 pts</p>
+                    <p class="podio-meta">Nivel 3<br>100 monedas</p>
+                </div>
+            </article>
 
+            <article class="podio-item puesto-1">
+                <p class="podio-puesto">#1</p>
+                <p class="podio-nombre">elmataviejitas</p>
+                <div class="podio-datos">
+                    <p class="podio-pts">2230 pts</p>
+                    <p class="podio-meta">Nivel 3<br>68 monedas</p>
+                </div>
+            </article>
+
+            <article class="podio-item puesto-3">
+                <p class="podio-puesto">#3</p>
+                <p class="podio-nombre">imxyayito</p>
+                <div class="podio-datos">
+                    <p class="podio-pts">2230 pts</p>
+                    <p class="podio-meta">Nivel 2<br>68 monedas</p>
+                </div>
+            </article>
+        </div>
+
+        <!-- Tabla (puesto 4 en adelante) -->
+        <div class="ranking-tabla-contenedor">
+            <table class="ranking-tabla">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Jugador</th>
+                        <th>Puntos</th>
+                        <th>Nivel</th>
+                        <th class="col-monedas">Monedas</th>
+                    </tr>
+                </thead>
+                <tbody id="ranking-cuerpo">
+                    <tr><td>4</td><td>Criss786</td><td>2210</td><td>2</td><td>66</td></tr>
+                    <tr><td>5</td><td>Charlie</td><td>2120</td><td>3</td><td>66</td></tr>
+                    <tr><td>6</td><td>criss7</td><td>190</td><td>1</td><td>9</td></tr>
+                    <tr><td>7</td><td>Padre de la Infidelidad</td><td>0</td><td>1</td><td>0</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
     <footer class="site-footer">
         <p></p>
     </footer>

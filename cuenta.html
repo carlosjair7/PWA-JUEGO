@@ -10,11 +10,12 @@
     <link rel="apple-touch-icon" href="images/icon-192x192.png">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/pwa-ui.css">
-<script src="js/pwa-ui.js"></script>
+    <link rel="stylesheet" href="css/cuenta.css">
+    <script src="js/pwa-ui.js"></script>
     <script type="module" src="./js/app.js"></script>
     <script type="module" src="./js/cuenta.js"></script>
 </head>
-<body>
+<body class="pagina-cuenta">
     <header class="site-header">
         <div class="header-inner">
             <a class="logo" href="index.html">
@@ -33,26 +34,92 @@
             </nav>
         </div>
     </header>
+        
+    <script src="js/nav-sesion.js"></script>
 
     <main>
-        <section class="cuenta">
-            <h1>Mi progreso</h1>
+        <section class="perfil">
+            <div class="perfil-encabezado">
+                <h1>Mi Perfil</h1>
+                <h2>TU PROGRESO</h2>
+            </div>
 
-            <p id="jugador-cargando">Cargando tus datos...</p>
+            <p id="jugador-cargando" class="perfil-cargando">Cargando tus datos...</p>
 
-            <dl class="datos-jugador" id="jugador-datos" hidden>
-                <div><dt>Jugador</dt><dd id="d-username"></dd></div>
-                <div><dt>Correo</dt><dd id="d-email"></dd></div>
-                <div><dt>Puntos</dt><dd id="d-score"></dd></div>
-                <div><dt>Nivel</dt><dd id="d-level"></dd></div>
-                <div><dt>Monedas</dt><dd id="d-coins"></dd></div>
-            </dl>
+            <div id="jugador-datos" hidden>
 
-            <p id="jugador-mensaje" hidden></p>
+                <!-- Tarjeta del jugador -->
+                <div class="perfil-tarjeta">
+                    <div class="perfil-avatar" aria-hidden="true">
+                        <svg viewBox="0 0 10 10" shape-rendering="crispEdges">
+                            <rect x="3" y="0" width="4" height="4"/>
+                            <rect x="1" y="5" width="8" height="5"/>
+                        </svg>
+                    </div>
+                    <div class="perfil-id">
+                        <p class="perfil-etiqueta">Jugador</p>
+                        <p class="perfil-nombre" id="d-username"></p>
+                        <p class="perfil-correo" id="d-email"></p>
+                    </div>
+                </div>
 
-            <div class="cuenta-botones">
-                <button type="button" id="btn-reiniciar" class="btn-cuenta btn-peligro" hidden>Borrar mi progreso</button>
-                <button type="button" id="btn-salir" class="btn-cuenta">Cerrar sesión</button>
+                <!-- Estadísticas -->
+                <dl class="perfil-stats">
+                    <div class="stat stat-puntos">
+                        <svg viewBox="0 0 9 7" shape-rendering="crispEdges" aria-hidden="true">
+                            <rect x="4" y="0" width="1" height="1"/>
+                            <rect x="3" y="1" width="3" height="1"/>
+                            <rect x="0" y="2" width="9" height="1"/>
+                            <rect x="1" y="3" width="7" height="1"/>
+                            <rect x="2" y="4" width="5" height="1"/>
+                            <rect x="2" y="5" width="2" height="1"/>
+                            <rect x="5" y="5" width="2" height="1"/>
+                            <rect x="1" y="6" width="2" height="1"/>
+                            <rect x="6" y="6" width="2" height="1"/>
+                        </svg>
+                        <dt>Puntos</dt>
+                        <dd id="d-score"></dd>
+                    </div>
+
+                    <div class="stat stat-nivel">
+                        <svg viewBox="0 0 11 8" shape-rendering="crispEdges" aria-hidden="true">
+                            <rect x="0" y="5" width="3" height="3"/>
+                            <rect x="4" y="3" width="3" height="5"/>
+                            <rect x="8" y="0" width="3" height="8"/>
+                        </svg>
+                        <dt>Nivel</dt>
+                        <dd id="d-level"></dd>
+                    </div>
+
+                    <div class="stat stat-monedas">
+                        <svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">
+                            <rect x="2" y="0" width="4" height="1"/>
+                            <rect x="1" y="1" width="6" height="1"/>
+                            <rect x="0" y="2" width="8" height="4"/>
+                            <rect x="1" y="6" width="6" height="1"/>
+                            <rect x="2" y="7" width="4" height="1"/>
+                            <rect class="hueco" x="3" y="2" width="2" height="4"/>
+                        </svg>
+                        <dt>Monedas</dt>
+                        <dd id="d-coins"></dd>
+                    </div>
+                </dl>
+            </div>
+
+            <p id="jugador-mensaje" class="perfil-mensaje" hidden></p>
+
+            <!-- Acciones -->
+            <div class="perfil-acciones">
+                <button type="button" id="btn-salir" class="btn-perfil">Cerrar sesión</button>
+            </div>
+
+            <!-- Zona de peligro (se oculta sola si el botón está oculto) -->
+            <div class="zona-peligro">
+                <div class="zona-peligro-texto">
+                    <p class="zona-peligro-titulo">Zona de peligro</p>
+                    <p>Borra tus puntos, nivel y monedas. No se puede deshacer.</p>
+                </div>
+                <button type="button" id="btn-reiniciar" class="btn-perfil btn-peligro" hidden>Borrar mi progreso</button>
             </div>
         </section>
     </main>

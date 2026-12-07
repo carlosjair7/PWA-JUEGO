@@ -11,8 +11,10 @@
     <link rel="apple-touch-icon" href="images/icon-192x192.png">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/pwa-ui.css">
+    <link rel="stylesheet" href="css/retro.css">
     <script src="js/pwa-ui.js"></script>
     <script type="module" src="./js/app.js"></script>
+    <script src="js/login-drawer.js" defer></script>
 </head>
 <body class="home">
     <header class="site-header">
@@ -28,12 +30,13 @@
                     <li><a href="noticias.html">Noticias</a></li>
                     <li><a href="descargas.html">Descargas</a></li>
                     <li><a href="ranking.html">Ranking</a></li>
-                     <li><a href="login.html">Login</a></li>
+                    <li><a href="login.html">Login</a></li>
+                   
                 </ul>
             </nav>
         </div>
     </header>
-
+     <script src="js/nav-sesion.js"></script>
     <section class="hero">
         <div class="hero-inner">
             <div>
@@ -49,10 +52,11 @@
         <div class="marco">
             <img src="images/fondo-juego.gif" alt="Charls, un cerdito, en una playa de pixeles con una palmera y monedas por recoger">
         </div>
+        <a href="#que-te-espera" class="scroll-hint" aria-label="Ir a la siguiente sección"></a>
     </section>
 
     <main>
-        <section>
+        <section id="que-te-espera">
             <h2>Lo que te espera</h2>
             <div class="paneles">
                 <div class="panel">
@@ -83,5 +87,7 @@
     <footer class="site-footer">
         <p></p>
     </footer>
+
+    <script src="js/instalar.js" defer></script>
 </body>
 </html>

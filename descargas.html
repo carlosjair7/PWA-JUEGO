@@ -4,17 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Descargas | CharlyBros</title>
-    <meta name="description" content="Descarga el juego para computadora o Android e instala esta web como app.">
+    <meta name="description" content="Descarga CharlyBros para computadora, Android o instálalo como app desde la web.">
     <meta name="theme-color" content="#12204A">
     <link rel="manifest" href="manifest.json">
     <link rel="icon" href="images/icon-192x192.png">
     <link rel="apple-touch-icon" href="images/icon-192x192.png">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/descargas.css">
     <link rel="stylesheet" href="css/pwa-ui.css">
-<script src="js/pwa-ui.js"></script>
-    <script src="js/app.js" defer></script>
+    <script src="js/pwa-ui.js"></script>
+    <script type="module" src="./js/app.js"></script>
+    <script src="js/descargas.js" defer></script>
+    <script src="js/login-drawer.js" defer></script>
 </head>
-<body>
+<body class="pagina-descargas">
     <header class="site-header">
         <div class="header-inner">
             <a class="logo" href="index.html">
@@ -33,31 +36,42 @@
             </nav>
         </div>
     </header>
-
+     <script src="js/nav-sesion.js"></script>
     <main>
-        <h1>Descargas</h1>
+        <div class="page-hero">
+            <h1>Descargas</h1>
+            <p>Elige tu plataforma favorita y comienza la aventura.</p>
+        </div>
 
-        <section>
-            <div class="paneles">
-                <div class="panel">
-                    <h3>Computadora</h3>
-                    <p>Versión de escritorio hecha con Unity.</p>
-                    <!-- TODO: cambiar # por el enlace de descarga -->
-                    <a class="btn" href="#">Descargar para PC</a>
-                </div>
-                <div class="panel">
-                    <h3>Android</h3>
-                    <p>App móvil hecha con Kotlin.</p>
-                    <!-- TODO: cambiar # por el enlace del APK -->
-                    <a class="btn" href="#">Descargar para Android</a>
-                </div>
-                <div class="panel">
-                    <h3>Esta web</h3>
-                    <p>Instálala en tu dispositivo y ábrela como una app.</p>
-                    <button class="btn" type="button" data-instalar hidden>Instalar app</button>
-                </div>
-            </div>
-        </section>
+        <div class="descargas-grid">
+            <!-- Computadora -->
+            <article class="descarga-card">
+                <img class="descarga-icono" src="images/icon-pc.svg" alt="">
+                <h3>PC (Windows)</h3>
+                <p>Versión de escritorio desarrollada con Unity</p>
+                <!-- AQUÍ: cambia el "#" por el link de descarga para PC -->
+                <a class="btn" href="https://github.com/carlosjair7/PWA-JUEGO/releases/download/v1.0.1/CharlyBros.exe">Descargar para PC</a>
+            </article>
+
+            <!-- Android -->
+            <article class="descarga-card">
+                <img class="descarga-icono" src="images/icon-android.svg" alt="">
+                <h3> App móvil (Android)</h3>
+                <p>App móvil hecha con Kotlin.</p>
+                <!-- AQUÍ: cambia el "#" por el link de descarga para Android -->
+                <a class="btn" href="https://github.com/carlosjair7/PWA-JUEGO/releases/download/v1.0.0/CharlyBross.apk">Descargar para Android</a>
+            </article>
+
+            <!-- Esta web (PWA) -->
+            <article class="descarga-card descarga-destacada">
+                <span class="badge-pwa">PWA</span>
+                <img class="descarga-icono" src="images/icon-web.svg" alt="">
+                <h3>Esta web</h3>
+                <p>Instálala en tu dispositivo y ábrela como una app.</p>
+                <button type="button" class="btn" id="btnInstalarApp">Instalar app</button>
+                <p class="nota-instalar" id="notaInstalar" hidden></p>
+            </article>
+        </div>
     </main>
 
     <footer class="site-footer">

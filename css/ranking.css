@@ -1,149 +1,229 @@
-/* ===== CharlyBros · Ranking ===== */
-body.pagina-ranking [hidden] { display: none !important; }
+/* Ranking: se carga DESPUÉS de style.css y solo afecta a ranking.html */
 
-body.pagina-ranking {
-  --oro: #f5b82e;
-  --plata: #c9d1de;
-  --bronce: #d98a4e;
-  --pixel: var(--cb-pixel, 'Press Start 2P', monospace);
+.ranking {
+    max-width: 900px;
+    margin: 0 auto;
 }
 
-body.pagina-ranking .ranking {
-  width: min(860px, 100%);
-  box-sizing: border-box;
-  margin: 0 auto;
-  padding: 40px 16px 56px;
+/* ---------- Encabezado ---------- */
+.ranking-encabezado {
+    text-align: center;
+    margin-bottom: 2.5rem;
 }
 
-/* Encabezado */
-body.pagina-ranking .ranking-encabezado {
-  text-align: center;
-  margin-bottom: 28px;
-}
-body.pagina-ranking .ranking-encabezado h1 {
-  margin: 0 0 10px;
-  font-family: var(--pixel);
-  font-size: clamp(22px, 5vw, 36px);
-  color: var(--oro);
-  text-shadow: 3px 3px 0 rgba(0, 0, 0, .45);
-}
-body.pagina-ranking .ranking-encabezado p {
-  margin: 0;
-  font-size: 15px;
-  color: #9fb0d0;
+.ranking-encabezado h1 {
+    margin-bottom: 1rem;
 }
 
-/* Estado (cargando / error) */
-body.pagina-ranking #ranking-estado {
-  text-align: center;
-  color: #9fb0d0;
-  font-size: 14px;
-  margin: 0 0 16px;
+/* "TOP GLOBAL" con una línea a cada lado */
+.ranking-encabezado h2 {
+    max-width: 320px;
+    margin: 0 auto;
+    justify-content: center;
+    font-size: 0.7rem;
+    color: var(--texto-suave);
 }
 
-/* Tarjeta de la tabla */
-body.pagina-ranking .ranking-tabla-contenedor {
-  overflow-x: auto;
-  background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02));
-  border: 1px solid rgba(255, 255, 255, .1);
-  border-radius: 14px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, .35);
-}
-body.pagina-ranking .ranking-tabla {
-  width: 100%;
-  min-width: 480px;
-  border-collapse: collapse;
-  color: #e8edf8;
+.ranking-encabezado h2::before {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background: var(--borde);
 }
 
-/* Cabecera */
-body.pagina-ranking .ranking-tabla thead th {
-  padding: 14px 12px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: var(--oro);
-  background: rgba(255, 255, 255, .06);
-  border-bottom: 2px solid rgba(245, 184, 46, .5);
-  text-align: right;
-}
-body.pagina-ranking .ranking-tabla thead th:first-child { text-align: center; width: 72px; }
-body.pagina-ranking .ranking-tabla thead th:nth-child(2) { text-align: left; }
-
-/* Filas */
-body.pagina-ranking .ranking-tabla td {
-  padding: 13px 12px;
-  font-size: 15px;
-  text-align: right;
-  border-bottom: 1px solid rgba(255, 255, 255, .07);
-  font-variant-numeric: tabular-nums;
-}
-body.pagina-ranking .ranking-tabla td:first-child {
-  text-align: center;
-  font-weight: 700;
-  color: #9fb0d0;
-}
-body.pagina-ranking .ranking-tabla td:nth-child(2) {
-  text-align: left;
-  font-weight: 600;
-  color: #fff;
-}
-body.pagina-ranking .ranking-tabla td:nth-child(3) {
-  font-weight: 700;
-  color: var(--oro);
-}
-body.pagina-ranking .ranking-tabla tbody tr { transition: background .15s; }
-body.pagina-ranking .ranking-tabla tbody tr:hover { background: rgba(255, 255, 255, .06); }
-body.pagina-ranking .ranking-tabla tbody tr:last-child td { border-bottom: 0; }
-
-/* ===== TOP 3 ===== */
-body.pagina-ranking .ranking-tabla tbody tr:nth-child(-n+3) td {
-  padding-top: 18px;
-  padding-bottom: 18px;
-  font-size: 17px;
-  font-weight: 700;
-}
-body.pagina-ranking .ranking-tabla tbody tr:nth-child(-n+3) td:first-child {
-  font-family: var(--pixel);
-  font-size: 15px;
-}
-body.pagina-ranking .ranking-tabla tbody tr:nth-child(-n+3) td:first-child::before {
-  display: block;
-  font-size: 22px;
-  line-height: 1.2;
-  margin-bottom: 4px;
+/* Mensaje de carga / error */
+#ranking-estado {
+    max-width: none;
+    margin: 0 auto 2rem;
+    text-align: center;
+    color: var(--texto-suave);
 }
 
-/* 1.º oro */
-body.pagina-ranking .ranking-tabla tbody tr:nth-child(1) {
-  background: linear-gradient(90deg, rgba(245, 184, 46, .28), rgba(245, 184, 46, .04));
-  box-shadow: inset 5px 0 0 var(--oro);
+/* ---------- Podio (top 3) ---------- */
+.podio {
+    display: grid;
+    gap: 1.25rem;
+    align-items: end;
+    margin-bottom: 2.5rem;
 }
-body.pagina-ranking .ranking-tabla tbody tr:nth-child(1) td:first-child { color: var(--oro); }
-body.pagina-ranking .ranking-tabla tbody tr:nth-child(1) td:first-child::before { content: "🥇"; }
-body.pagina-ranking .ranking-tabla tbody tr:nth-child(1) td:nth-child(2) { color: #ffe08a; }
 
-/* 2.º plata */
-body.pagina-ranking .ranking-tabla tbody tr:nth-child(2) {
-  background: linear-gradient(90deg, rgba(201, 209, 222, .22), rgba(201, 209, 222, .03));
-  box-shadow: inset 5px 0 0 var(--plata);
+@media (min-width: 700px) {
+    .podio {
+        grid-template-columns: 1fr 1.15fr 1fr;
+    }
+
+    /* Orden visual: 2.º, 1.º, 3.º */
+    .puesto-2 {
+        order: 1;
+    }
+
+    .puesto-1 {
+        order: 2;
+    }
+
+    .puesto-3 {
+        order: 3;
+    }
 }
-body.pagina-ranking .ranking-tabla tbody tr:nth-child(2) td:first-child { color: var(--plata); }
-body.pagina-ranking .ranking-tabla tbody tr:nth-child(2) td:first-child::before { content: "🥈"; }
 
-/* 3.º bronce */
-body.pagina-ranking .ranking-tabla tbody tr:nth-child(3) {
-  background: linear-gradient(90deg, rgba(217, 138, 78, .24), rgba(217, 138, 78, .03));
-  box-shadow: inset 5px 0 0 var(--bronce);
+.podio-item {
+    --color: var(--borde-fuerte);
+    padding: 1.5rem;
+    background:
+        linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.012)),
+        var(--panel);
+    border: 2px solid var(--color);
+    border-radius: 8px;
+    box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.45);
 }
-body.pagina-ranking .ranking-tabla tbody tr:nth-child(3) td:first-child { color: var(--bronce); }
-body.pagina-ranking .ranking-tabla tbody tr:nth-child(3) td:first-child::before { content: "🥉"; }
 
-/* Móvil */
-@media (max-width: 600px) {
-  body.pagina-ranking .ranking { padding: 28px 12px 44px; }
-  body.pagina-ranking .ranking-tabla td { padding: 11px 8px; font-size: 14px; }
-  body.pagina-ranking .ranking-tabla thead th { padding: 12px 8px; font-size: 10px; }
-  body.pagina-ranking .ranking-tabla tbody tr:nth-child(-n+3) td { font-size: 15px; }
+/* Colores apagados: dorado de la web, plata y cobre suaves */
+.puesto-1 {
+    --color: var(--acento);
+    padding-block: 2.25rem;
+}
+
+.puesto-2 {
+    --color: #c4cde4;
+}
+
+.puesto-3 {
+    --color: #b07a56;
+}
+
+.podio-puesto {
+    margin: 0 0 0.9rem;
+    font-family: var(--fuente-pixel);
+    font-size: 1.3rem;
+    line-height: 1;
+    color: var(--color);
+}
+
+.puesto-1 .podio-puesto {
+    font-size: 1.7rem;
+}
+
+.podio-nombre {
+    max-width: none;
+    margin: 0 0 1.1rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.podio-datos {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.podio-pts {
+    max-width: none;
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--color);
+}
+
+.podio-meta {
+    max-width: none;
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    text-align: right;
+    color: var(--texto-suave);
+}
+
+/* ---------- Tabla (puesto 4 en adelante) ---------- */
+.ranking-tabla-contenedor {
+    overflow-x: auto;
+    background:
+        linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.012)),
+        var(--panel);
+    border: 2px solid var(--borde-fuerte);
+    border-radius: 8px;
+    box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.45);
+}
+
+.ranking-tabla {
+    width: 100%;
+    min-width: 480px;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+}
+
+.ranking-tabla th {
+    padding: 0.9rem 1.1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-align: left;
+    color: var(--texto-suave);
+    border-bottom: 2px solid var(--borde-fuerte);
+}
+
+.ranking-tabla td {
+    padding: 0.85rem 1.1rem;
+    border-bottom: 1px solid var(--borde);
+}
+
+.ranking-tabla tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.ranking-tabla tbody tr:hover td {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+/* Número de puesto en fuente pixel */
+.ranking-tabla th:first-child,
+.ranking-tabla td:first-child {
+    width: 3.5rem;
+}
+
+.ranking-tabla td:first-child {
+    font-family: var(--fuente-pixel);
+    font-size: 0.7rem;
+    color: var(--texto-suave);
+}
+
+/* Puntos, nivel y monedas alineados a la derecha */
+.ranking-tabla th:nth-child(n + 3),
+.ranking-tabla td:nth-child(n + 3) {
+    text-align: right;
+}
+
+.ranking-tabla td:nth-child(3) {
+    font-weight: 600;
+    color: var(--acento);
+}
+
+/* ---------- Iconos (corona y moneda) ---------- */
+.podio-item {
+    position: relative;
+}
+
+/* Corona sobre el puesto 1 */
+.puesto-1::before {
+    content: '👑';
+    position: absolute;
+    top: -1.9rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2.2rem;
+    line-height: 1;
+}
+
+/* Moneda junto a "Monedas" en la cabecera de la tabla */
+.col-monedas::after {
+    content: ' 🪙';
+}
+
+/* Moneda en el podio */
+.podio-meta .moneda::after {
+    content: ' 🪙';
+    font-size: 0.8em;
 }
