@@ -1,6 +1,6 @@
 // sw.js - Service Worker con Precaché e Intercepción Fetch
 
-const CACHE_NAME = 'juego-shell-v4';
+const CACHE_NAME = 'juego-shell-v5';
 const STATIC_ASSETS = [
     './',
     'index.html',

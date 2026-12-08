@@ -26,7 +26,7 @@
       '<div class="cb-splash__barra"><span></span></div>' +
       '<svg class="cb-splash__dunas" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">' +
       '<polygon fill="#d49a4a" points="0,200 0,70 230,20 470,60 800,25 1100,60 1440,35 1440,200"/></svg>' +
-      '<p class="cb-splash__creditos">CARLOS JAIR · PWA 2026</p>';
+      '<p class="cb-splash__creditos">CHARLYBROS · PWA</p>';
     document.documentElement.appendChild(splash);
 
     var inicio = Date.now();

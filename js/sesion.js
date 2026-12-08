@@ -15,7 +15,7 @@ import {
 } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 import { firebaseConfig, auth, db } from './firebase-config.js';
 
-export const ADMIN_EMAILS = ['chavalito@gmail.com'];   // <-- TU CORREO ADMIN
+export const ADMIN_EMAILS = ['jair@gmail.com'];   // <-- TU CORREO ADMIN
 
 export const PROGRESO_INICIAL = { coins: 0, level: 1, score: 0 };
 
